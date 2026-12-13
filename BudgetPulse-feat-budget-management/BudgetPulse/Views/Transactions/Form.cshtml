@@ -14,7 +14,10 @@ else
     <div class="mb-3">
         <label asp-for="CategoryId" class="form-label"></label>
         <select required asp-for="CategoryId" asp-items="Model.Choices" class="form-select">
-            <option value="" disabled selected>Choose a category</option>
+            @if (!Model.Choices.Any(category => category.Value == Model.CategoryId.ToString()))
+            {
+                <option value="" disabled hidden selected>Choose a category</option>
+            }
         </select>
         <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
@@ -41,4 +44,11 @@ else
     <button class="btn btn-primary">Save transaction</button> <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
 </form>
 }
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById("CategoryId")?.addEventListener("change", function () {
+            if (this.value) this.querySelector('option[value=""]')?.remove();
+        });
+    </script>
+}
